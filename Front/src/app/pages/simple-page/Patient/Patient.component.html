@@ -1,0 +1,250 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/icofont@1.0.1/icofont.min.css">
+
+<div class="container mt-4">
+  <!-- Titre -->
+  <h2 class="mb-4 text-center">Gestion des Patients</h2>
+
+  <!-- Mini-cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="mini-card shadow-sm">
+        <div class="icon blue">
+          <i class="icofont icofont-users-alt-2"></i>
+        </div>
+        <div class="content">
+          <span class="title">Total Patients</span>
+          <h4>{{ patients.length }}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mini-card shadow-sm">
+        <div class="icon pink">
+          <i class="icofont icofont-user-alt-3"></i>
+        </div>
+        <div class="content">
+          <span class="title">Patients d'ajourd'hui</span>
+          <h4>{{ getTodayPatientsCount() }}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mini-card shadow-sm clickable-card" (click)="loadPatients()">
+        <div class="icon green">
+          <i class="icofont icofont-refresh"></i>
+        </div>
+        <div class="content">
+          <span class="title">Actualiser la liste</span>
+          <h4>&nbsp;</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+
+  <!-- Formulaire ajout -->
+  <div class="card mb-4 shadow-sm rounded-3">
+    <div class="card-header bg-light" (click)="showAddForm = !showAddForm">
+      <h5 class="mb-0">➕ Ajouter un patient</h5>
+      <span class="ms-auto">{{ showAddForm ? '▲' : '▼' }}</span>
+    </div>
+    <div class="card-body" *ngIf="showAddForm">
+      <form #addForm="ngForm" (ngSubmit)="addPatient()" novalidate>
+        <div class="row g-3">
+          
+          <div class="col-md-3">
+            <label class="form-label">Nom *</label>
+            <input type="text" class="form-control" name="nom" [(ngModel)]="newPatient.nom" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Prénom *</label>
+            <input type="text" class="form-control" name="prenom" [(ngModel)]="newPatient.prenom" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Genre</label>
+            <select class="form-select" name="genre" [(ngModel)]="newPatient.genre">
+              <option value="">Sélectionner</option>
+              <option value="M">Masculin</option>
+              <option value="F">Féminin</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Âge *</label>
+            <input type="number" class="form-control" name="age" [(ngModel)]="newPatient.age" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Date Naissance</label>
+            <input type="date" class="form-control" name="dateNaissance" [(ngModel)]="newPatient.dateNaissance">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Date Création</label>
+            <input type="date" class="form-control" name="dateCreation" [(ngModel)]="newPatient.dateCreation">
+          </div>
+          
+          <div class="col-md-3">
+            <label class="form-label">Région</label>
+            <input type="text" class="form-control" name="region" [(ngModel)]="newPatient.region">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Statut Marital</label>
+            <select class="form-select" name="statutMarital" [(ngModel)]="newPatient.statutMarital">
+              <option value="">Sélectionner</option>
+              <option value="Célibataire">Célibataire</option>
+              <option value="Marié">Marié</option>
+              <option value="Divorcé">Divorcé</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Couverture Sociale</label>
+            <input type="text" class="form-control" name="couvertureSociale" [(ngModel)]="newPatient.couvertureSociale">
+          </div>
+        </div>
+
+        <div class="mt-3 text-end">
+          <button type="submit" class="btn btn-success" [disabled]="addForm.invalid">Ajouter</button>
+          <button type="button" class="btn btn-outline-secondary ms-2" (click)="resetAddForm(addForm)">Réinitialiser</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+   <!-- Recherche -->
+  <div class="mb-3" [style.width.px]="searchWidth">
+    <input type="text"
+           class="form-control"
+           placeholder="🔍 Rechercher un patient..."
+           [(ngModel)]="searchPatient"
+           [style.minWidth.px]="searchWidth">
+
+           <div *ngIf="selectedPatientId" class="alert alert-info d-flex justify-content-between align-items-center">
+          <span>Filtré sur le patient #{{ selectedPatientId }}</span>
+         <button class="btn btn-sm btn-outline-secondary" (click)="clearPatientFilter()">Retirer le filtre</button>
+        </div>
+  </div>
+
+ <!-- Liste Patients avec scroll vertical & horizontal -->
+<div class="cards-scroll-wrapper">
+  <div class="cards-container">
+    <div class="patient-card" *ngFor="let patient of filteredPatients">
+      <div class="card shadow-sm rounded-3 h-100 position-relative">
+
+        <!-- Bouton contact intégré dans la carte (haut droite) -->
+         
+        <div class="card-body">
+          <!-- Nom du patient -->
+          <h5 class="card-title">
+            <span *ngIf="editingPatientId !== patient.idDimPatient">
+              <i class="icofont icofont-user-alt-3 blue"></i>
+              {{ patient.nom }} {{ patient.prenom }}
+            </span>
+            <a 
+               class="btn-contact-compact" 
+               [href]="'mailto:' + patient.email + '?subject=Rendez-vous&body=Bonjour ' + patient.nom + ','" 
+               target="_blank"
+               title="Contacter le patient">
+            <i class="icofont icofont-email"></i> Contact
+          </a>
+            <div *ngIf="editingPatientId === patient.idDimPatient" class="row g-2">
+              <div class="col-6">
+                <input [(ngModel)]="editedPatient.nom" class="form-control form-control-sm">
+              </div>
+              <div class="col-6">
+                <input [(ngModel)]="editedPatient.prenom" class="form-control form-control-sm">
+              </div>
+            </div>
+          </h5>
+
+          <!-- ID Patient -->
+          <h6 class="card-subtitle mb-2 text-muted" *ngIf="false">
+           ID: {{ patient.idPersonne }}
+            </h6>
+
+          <!-- Liste des infos -->
+          <ul class="list-unstyled mt-3 mb-4 small">
+            <li>
+              <i class="icofont icofont-gender text-primary"></i> Genre:
+              <span *ngIf="editingPatientId !== patient.idDimPatient">{{ patient.genre }}</span>
+              <select *ngIf="editingPatientId === patient.idDimPatient" [(ngModel)]="editedPatient.genre" class="form-select form-select-sm">
+                <option value="M">M</option>
+                <option value="F">F</option>
+              </select>
+            </li>
+            <li>
+              <i class="icofont icofont-birthday-cake text-danger"></i> Âge:
+              <span *ngIf="editingPatientId !== patient.idDimPatient">{{ patient.age }}</span>
+              <input *ngIf="editingPatientId === patient.idDimPatient" type="number" [(ngModel)]="editedPatient.age" class="form-control form-control-sm">
+            </li>
+            <li>
+              <i class="icofont icofont-birthday-cake text-danger"></i> Date Naissance:
+              <span *ngIf="editingPatientId !== patient.idDimPatient">{{ patient.dateNaissance | date:'dd MMM yyyy' }}</span>
+              <input *ngIf="editingPatientId === patient.idDimPatient" type="date" [(ngModel)]="editedPatient.dateNaissance" class="form-control form-control-sm">
+            </li>
+            <li>
+              <i class="icofont icofont-calendar text-success"></i> Date Création:
+              <span *ngIf="editingPatientId !== patient.idDimPatient">{{ patient.dateCreation | date:'dd MMM yyyy' }}</span>
+              <input *ngIf="editingPatientId === patient.idDimPatient" type="date" [(ngModel)]="editedPatient.dateCreation" class="form-control form-control-sm">
+            </li>
+           
+            <li>
+              <i class="icofont icofont-location-pin text-secondary"></i> Région:
+              <span *ngIf="editingPatientId !== patient.idDimPatient">{{ patient.region }}</span>
+              <input *ngIf="editingPatientId === patient.idDimPatient" type="text" [(ngModel)]="editedPatient.region" class="form-control form-control-sm">
+            </li>
+            <li>
+              <i class="icofont icofont-users-alt-5 text-warning"></i> Statut marital:
+              <span *ngIf="editingPatientId !== patient.idDimPatient">{{ patient.statutMarital }}</span>
+              <select *ngIf="editingPatientId === patient.idDimPatient" [(ngModel)]="editedPatient.statutMarital" class="form-select form-select-sm">
+                <option value="Célibataire">Célibataire</option>
+                <option value="Marié">Marié</option>
+                <option value="Divorcé">Divorcé</option>
+              </select>
+            </li>
+            <li>
+              <i class="icofont icofont-shield-alt text-info"></i> Couverture Sociale:
+              <span *ngIf="editingPatientId !== patient.idDimPatient">{{ patient.couvertureSociale }}</span>
+              <input *ngIf="editingPatientId === patient.idDimPatient" type="text" [(ngModel)]="editedPatient.couvertureSociale" class="form-control form-control-sm">
+            </li>
+          </ul>
+
+          <!-- Boutons Modifier / Supprimer -->
+          <div class="d-flex justify-content-between">
+            <button *ngIf="editingPatientId !== patient.idDimPatient" class="btn btn-sm btn-primary" (click)="startEdit(patient)">
+              <i class="icofont icofont-edit"></i> Modifier
+            </button>
+            <div *ngIf="editingPatientId === patient.idDimPatient" class="d-flex gap-2">
+              <button class="btn btn-sm btn-success" (click)="saveEditedPatient(patient)">
+                <i class="icofont icofont-check-circled"></i> Enregistrer
+              </button>
+              <button class="btn btn-sm btn-secondary" (click)="cancelEdit()">
+                <i class="icofont icofont-ban"></i>Annuler</button>
+            </div>
+            <button class="btn btn-sm btn-danger" (click)="confirmDelete(patient.idDimPatient)">
+              <i class="icofont icofont-trash"></i> Supprimer
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+  <!-- Popups succès & suppression -->
+  <div *ngIf="addSuccess" class="popup-success">✅ Patient ajouté</div>
+  <div *ngIf="saveSuccess" class="popup-success">✅ Données sauvegardées</div>
+  <div *ngIf="deleteSuccess" class="popup-success">✅ Patient supprimé</div>
+
+  <div *ngIf="showDeleteConfirm" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-content p-3">
+        <h5>Êtes-vous sûr de supprimer ce patient ?</h5>
+        <div class="mt-3 d-flex justify-content-end">
+          <button class="btn btn-danger me-2" (click)="deletePatient(idDimPatient)">Oui</button>
+          <button class="btn btn-secondary" (click)="cancelDelete()">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

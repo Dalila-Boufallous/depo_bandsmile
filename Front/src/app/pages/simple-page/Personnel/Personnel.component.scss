@@ -1,0 +1,225 @@
+/* ===================== Cartes ===================== */
+.mini-card {
+  background-color: #f8f9fa; /* Fond clair visible */
+  height: 70px;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #dee2e6;
+}
+
+.mini-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.mini-card .icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-size: 1.5rem;
+}
+
+.mini-card .icon.blue { background-color: #007bff; }
+.mini-card .icon.pink { background-color: #e83e8c; }
+.mini-card .icon.green { background-color: #28a745; }
+
+.mini-card .content .title {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.mini-card .content h4 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+
+/* ===================== Boutons ===================== */
+.btn-add {
+  background-color: #8bbc47
+;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.btn-add:hover { background-color: #a7e157; }
+
+.btn-modify {
+  background-color: #4A90E2;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 6px ;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.btn-modify:hover { background-color: #55a3fd; }
+
+.btn-delete {
+  background-color: #F85C74;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 6px ;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.btn-delete:hover { background-color: #f990a0; }
+
+.btn-enregistrer {
+  background-color: #8bbc47;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 6px !important ;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.btn-enregistrer:hover { background-color: #b5f360; }
+
+.btn-annuler {
+  background-color: #6c757d;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 6px ;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.btn-annuler:hover { background-color: #8a8d91; }
+
+/* ===================== Table ===================== */
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f9f9f9;
+}
+
+/* Pas de couleur sur les titres de colonnes */
+.table th {
+  background-color: transparent;
+  font-weight: 600;
+}
+
+/* ===================== Popups ===================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.modal-dialog {
+  max-width: 400px;
+  width: 100%;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 10px;
+}
+.card.shadow-sm {
+  border: 0;
+  box-shadow: 0 4px 12px rgba(25, 35, 50, 0.06);
+}
+
+.card .card-header {
+  border-bottom: 1px solid #eef0f3;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn-sm { padding: 0.35rem 0.6rem; }
+
+.card .card-body .small { line-height: 1.35; }
+
+/* Responsive tweaks: one column on small screens */
+@media (max-width: 767px) {
+  .col-md-3 { flex: 0 0 100%; max-width: 100%; }
+}
+/* Espace entre la mini-card et le formulaire */
+.mini-card {
+  margin-bottom: 30px; 
+}
+/* Conteneur recherche */
+.mb-3 input.form-control {
+  width: 250px;        /* largeur raisonnable */
+  display: inline-block;
+  margin-bottom: 20px; /* espace sous le champ */
+  padding-left: 35px;  /* pour icône */
+  border-radius: 25px; /* arrondi doux */
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+}
+
+/* Icône 🔍 à l'intérieur du champ */
+.mb-3 input.form-control::placeholder {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* Effet focus */
+.mb-3 input.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  outline: none;
+}
+
+/* Pour l'aligner avec les mini-cards */
+.mb-3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Conteneur du select */
+.form-select.mb-2 {
+  width: 200px;                  /* Largeur fixe */
+  padding: 0.35rem 0.75rem;      /* Espacement intérieur */
+  border-radius: 8px;            /* Coins arrondis */
+  border: 1px solid #6f42c1;     /* Bordure violette */
+  background-color: #f9f9f9;     /* Fond clair */
+  color: #333;                   /* Couleur du texte */
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  appearance: none;              /* Retire la flèche native pour customisation */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='none' stroke='%236f42c1' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E"); 
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.65rem auto;
+}
+
+/* Hover et focus */
+.form-select.mb-2:hover {
+  border-color: #5a32a3;
+  background-color: #f1e6ff;
+}
+
+.form-select.mb-2:focus {
+  outline: none;
+  border-color: #6f42c1;
+  box-shadow: 0 0 0 0.2rem rgba(111,66,193,.25);
+}

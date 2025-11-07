@@ -1,0 +1,1510 @@
+/* -------------------- Page Wrapper -------------------- */
+.page-wrapper {
+  display: flex;
+  gap: 20px; /* espace entre calendrier et contenu */
+  flex-wrap: wrap;
+  justify-content: flex-start; /* permet responsive sur mobile */
+  
+}
+
+/* -------------------- Mini-calendar -------------------- */
+
+
+
+/* Footer calendrier */
+.mc-footer {
+  margin-top: 0.8rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+
+
+
+.btn-primary {
+  background-color: #6f42c1 !important;
+  border-color: #6f42c1 !important;
+  justify-content: center !important;
+  display: flex !important; 
+}
+.btn-primary:hover {
+  background-color: #5a32a3 !important;
+  border-color: #5a32a3 !important;
+}
+:host ::ng-deep .card.shadow-sm.p-3[style*="min-width: 280px"] {
+  width: 100%;
+  max-width: 220px; /* même largeur que le calendrier */
+  min-width: unset; /* ignore le min-width du style inline */
+  background-color: hwb(0 98% 2%);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 15px !important;
+}
+
+/* Titre du formulaire */
+:host ::ng-deep .card.shadow-sm.p-3[style*="min-width: 280px"] h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Champs de formulaire */
+:host ::ng-deep .card.shadow-sm.p-3[style*="min-width: 280px"] .form-control,
+:host ::ng-deep .card.shadow-sm.p-3[style*="min-width: 280px"] .form-select {
+  font-size: 0.9rem;
+  padding: 5px 8px;
+}
+
+/* Boutons */
+:host ::ng-deep .card.shadow-sm.p-3[style*="min-width: 280px"] .btn {
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Espacement des boutons */
+:host ::ng-deep .card.shadow-sm.p-3[style*="min-width: 280px"] .d-flex.justify-content-between {
+  gap: 6px;
+}
+
+/* Espacement entre calendrier et formulaire */
+:host ::ng-deep .d-flex.justify-content-start.align-items-start.mb-4 {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.search-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* espace vertical entre les champs */
+  max-width: 400px; /* limite la largeur pour un rendu plus propre */
+  margin: 0 auto; /* centre le bloc horizontalement */
+  padding: 10px;
+}
+
+.search-bar {
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 10px 14px;
+  font-size: 15px;
+  transition: all 0.2s ease-in-out;
+}
+
+.search-bar:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+/* -------------------- Formulaire d’ajout à droite du calendrier -------------------- */
+.formulaire-ajout-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 520px; /* largeur du bloc du formulaire */
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* espace entre les champs */
+  transition: all 0.3s ease;
+
+}
+
+/* Titre du formulaire */
+.formulaire-ajout-wrapper h5 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #6f42c1;
+  text-align: center;
+  margin-bottom: 0.8rem;
+
+}
+
+/* Champs du formulaire */
+.formulaire-ajout-wrapper .form-control,
+.formulaire-ajout-wrapper .form-select {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.formulaire-ajout-wrapper .form-control:focus,
+.formulaire-ajout-wrapper .form-select:focus {
+  border-color: #6f42c1;
+  box-shadow: 0 0 6px rgba(111, 66, 193, 0.2);
+  outline: none;
+}
+
+/* Boutons du formulaire */
+.formulaire-ajout-wrapper .btn {
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+}
+
+.formulaire-ajout-wrapper .btn-primary {
+  background-color: #6f42c1;
+  border: none;
+  color: white;
+}
+
+.formulaire-ajout-wrapper .btn-primary:hover {
+  background-color: #5a32a3;
+  transform: translateY(-2px);
+}
+
+/* Disposition boutons (ex: Enregistrer / Annuler) */
+.formulaire-ajout-wrapper .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* -------------------- Alignement global -------------------- */
+.page-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 992px) {
+  .page-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .formulaire-ajout-wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .mini-calendar-wrapper {
+    position: relative;
+    top: auto;
+  }
+}
+
+
+.card.selectable {
+  cursor: pointer;
+  transition: box-shadow .15s ease, transform .05s ease, border-color .15s ease;
+  border: 1px solid rgba(0,0,0,.075);
+}
+.card.selectable:hover {
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.08);
+}
+.card.selected {
+  border-color: #9e01ff;
+  box-shadow: 0 0 0 .2rem rgba(29, 13, 253, 0.25);
+}
+
+
+/* Carte sélectionnable */
+.card.selectable {
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease;
+  border: 1px solid rgba(0,0,0,.08);
+  position: relative;
+}
+.card.selectable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .65rem 1.25rem rgba(0,0,0,.08);
+}
+
+/* État sélectionné très visible */
+.card.selectable.selected {
+  border-color: #5e44ed;
+  background: linear-gradient(0deg, rgba(229, 195, 26, 0.06), rgba(99, 52, 240, 0.06));
+  box-shadow:
+    0 0 0 .18rem rgba(92, 55, 241, 0.393),
+    0 .5rem 1rem rgba(170, 61, 243, 0.304);
+}
+
+/* Barre d’accent à gauche */
+.card.selectable.selected::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #793bec, #a142f9);
+  border-top-left-radius: .5rem;
+  border-bottom-left-radius: .5rem;
+}
+
+/* Ruban "Sélectionné" en haut à droite */
+.ribbon {
+  position: absolute;
+  top: 10px;
+  right: -12px;
+  background: #b508b8;
+  color: #fff;
+  padding: 4px 14px;
+  font-size: .75rem;
+  font-weight: 600;
+  transform: rotate(10deg);
+  border-radius: .25rem;
+  box-shadow: 0 .25rem .75rem rgba(179, 4, 242, 0.35);
+}
+
+/* Check overlay */
+.tick-overlay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: #a3088b;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 .5rem 1.25rem rgba(100, 1, 105, 0.4);
+  animation: pop .15s ease-out;
+}
+.tick {
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+@keyframes pop {
+  from { transform: scale(.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Point d’accent dans le titre */
+.accent-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ced4da;
+  display: inline-block;
+}
+.accent-dot.active { background: #2c09c7; box-shadow: 0 0 0 .2rem rgba(253, 141, 13, 0.2); }
+
+/* Flash visuel sur la carte du formulaire lors de la sélection */
+.flash-highlight {
+  animation: flash 0.9s ease-out;
+}
+@keyframes flash {
+  0%   { box-shadow: 0 0 0 0 rgba(253, 101, 13, 0); }
+  30%  { box-shadow: 0 0 0 .35rem rgba(137, 13, 253, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(230, 95, 12, 0); }
+}
+
+
+.card.selectable .card-title .badge.bg-secondary,
+.card.selectable .card-title .badge.badge-secondary {
+  background-color: #e9ecef !important; /* gris clair */
+  color: #24211c !important;
+  border: 1px solid #d6d9dd;
+  border-radius: 9999px;
+  padding: .2rem .55rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+/* Quand la carte est sélectionnée : bleu */
+.card.selectable.selected .card-title .badge.bg-secondary,
+.card.selectable.selected .card-title .badge.badge-secondary {
+  background-color: #b50ccf !important;
+  color: #fff !important;
+  border-color: #8b03a7;
+  box-shadow: 0 4px 10px rgba(213, 13, 253, 0.25);
+}
+
+/* Feedback léger au survol */
+.card.selectable:hover .card-title .badge.bg-secondary,
+.card.selectable:hover .card-title .badge.badge-secondary {
+  filter: brightness(0.98);
+}
+
+/* Grille générale : sidebar + contenu */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+.sidebar {
+  position: sticky;
+  top: 16px;
+  height: fit-content;
+}
+@media (max-width: 992px) {
+  .layout-grid { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+}
+
+/* Boutons de jours plus cohérents */
+.mc-day {
+  aspect-ratio: 1/1;
+  border: 0;
+  border-radius: 8px;
+  font-size: .85rem;
+  background: #f9f9f9;
+  transition: .2s ease;
+}
+.mc-day.today { background: #6f42c1; color: #fff; font-weight: 600; }
+.mc-day.selected { background: #c194f4; border: 2px solid #6f42c1; font-weight: 600; }
+.mc-day:hover:not(.empty):not(:disabled) { background: #e9d8fd; transform: scale(1.03); }
+
+/* Cartes RDV — lisibilité et état sélectionné (compatible avec ton CSS existant) */
+.rdv-card { position: relative; border: 1px solid rgba(0,0,0,.08); }
+.rdv-card.selected { border-color: #9a03d1; background: linear-gradient(0deg, rgba(229,195,26,.06), rgba(237,128,12,.06)); }
+
+/* Badge patient (gris → bleu si sélection) — déjà en place, on renforce la lisibilité */
+.rdv-card .badge.bg-secondary { background-color: #e9ecef!important; color: #a003b5!important; border: 1px solid #d6d9dd; }
+
+/* Petits espacements uniformes */
+.card .form-label { font-weight: 600; }
+.card .card-header { border-bottom: 0; }
+
+
+/* ===== Bandeau du haut : Calendrier + Rappel ===== */
+.top-tools{
+  display:grid;
+  grid-template-columns: 1fr 420px; /* calendrier large + rappel à droite */
+  gap:20px;
+  margin-bottom:18px;
+}
+@media (max-width: 992px){
+  .top-tools{ grid-template-columns:1fr; }
+}
+
+/* ================================================================= */
+/* ============= Styles Corrigés et Robustes ============ */
+/* ================================================================= */
+
+/* 1. Définir le conteneur principal du corps du calendrier */
+.cal-card .card-body {
+    /* Maintient la hauteur fixe de 270px */
+    height: 270px !important; 
+    display: flex !important;
+    flex-direction: column !important;
+    /* Conserver l'espace intérieur */
+    padding: 10px 12px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* 2. S'assurer que les jours de la semaine ne s'étirent pas */
+.mc-weekdays {
+    /* CRITIQUE : FORCER l'alignement horizontal sur la largeur */
+    /* Utilisation de Flexbox pour une répartition rapide sur une ligne */
+    display: flex !important;
+    
+    /* CRITIQUE : Définir la direction sur LIGNE */
+    flex-direction: row !important; 
+    
+    /* Assure que les éléments s'étirent pour prendre toute la largeur */
+    justify-content: space-between !important;
+    
+    /* Règle de sécurité pour prendre toute la largeur disponible */
+    width: 100% !important; 
+    
+    /* Réinitialiser les marges/paddings s'ils causent des décalages */
+    padding: 0 !important;
+    margin-bottom: 4px !important; 
+}
+
+/* S'assurer que chaque nom de jour prend une part égale de l'espace */
+.mc-weekdays > * {
+    /* Le '*' cible chaque enfant direct (Lun, Mar, Mer, etc.) */
+    flex: 1 !important; /* Chaque nom de jour prend une part égale de la largeur */
+    text-align: center !important; /* Centrer le texte dans sa colonne */
+    /* Empêcher l'interférence avec les règles de hauteur précédentes */
+    height: auto !important;
+}
+
+/* 3. Forcer le conteneur des semaines à prendre tout l'espace vertical restant */
+/* Conteneur de toutes les semaines */
+.mc-weeks { 
+    /* CRITIQUE : Prend tout l'espace vertical restant */
+    flex-grow: 1 !important; 
+    flex: 1; /* <-- Ceci est suspect dans ce contexte */
+   display: grid;
+  grid-template-columns: repeat(7, 1fr); /* <-- Ceci est la bonne règle */
+    /* Active Flexbox pour diviser cet espace entre les semaines */
+    display: flex !important;
+    flex-direction: column !important;
+    
+    /* S'assurer qu'il prend toute la largeur */
+    width: 100% !important; 
+}
+
+/* Chaque semaine prend une part égale */
+.mc-week { 
+    /* CRITIQUE : Chaque semaine prend une part égale de la hauteur */
+    flex-grow: 1 !important; 
+    
+    /* Utilise Grid pour la répartition horizontale des jours */
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    
+    /* Force la semaine à prendre la pleine hauteur de l'espace Flexbox */
+    height: 100% !important; 
+}
+
+/* 5. Forcer le bouton de jour à remplir sa cellule */
+/* Boutons des jours (mc-day) */
+/* Boutons des jours */
+.mc-day {
+    /* L'ÉTIRAGE VERTICAL : Oblige le bouton à prendre la pleine hauteur de sa ligne */
+    height: 100% !important; 
+    
+    /* L'ÉTIRAGE HORIZONTAL : Oblige le bouton à prendre la pleine largeur de sa colonne */
+    width: 100% !important; 
+    
+    /* Éliminer les contraintes qui empêchent l'étirement */
+    aspect-ratio: unset !important; 
+    min-height: unset !important;
+    padding: 0 !important;
+    
+    /* Centrer le chiffre */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* 6. S'assurer que les boutons du footer ne s'étirent pas et restent en bas */
+.cal-card .card-body > .d-flex.gap-2.mt-3 {
+    flex-shrink: 0; 
+    margin-top: 8px !important; 
+}
+/* Élément individuel (nom du jour) */
+.mc-wd {
+    /* S'assurer que chaque jour prend juste la largeur nécessaire dans la colonne */
+    width: auto !important; 
+    
+    /* Le 'flex-grow: 1' ou 'flex: 1' sur chaque élément enfant force la répartition égale */
+    flex: 1; 
+    
+    text-align: center !important; /* Centrer le texte dans la colonne */
+}
+/* ===== Carte rappel ===== */
+.rappel-card .card-body{ padding:14px; }
+.rappel-card .form-label{ font-weight:600; font-size:.9rem; }
+
+/* ===== Filtres ===== */
+.filters{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+}
+@media (max-width: 992px){
+  .filters{ grid-template-columns: 1fr; }
+}
+
+/* ===== Cartes RDV sélectionnables ===== */
+.card.selectable{
+  cursor:pointer;
+  transition: transform .06s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease;
+  border:1px solid rgba(0,0,0,.08);
+  position:relative;
+}
+.card.selectable:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 .65rem 1.25rem rgba(0,0,0,.08);
+}
+.card.selectable.selected{
+  border-color:#a50dfd;
+  background: linear-gradient(0deg, rgba(229,195,26,0.06), rgba(237,128,12,0.06));
+  box-shadow: 0 0 0 .18rem rgba(149, 13, 253, 0.35), 0 .5rem 1rem rgba(205, 8, 249, 0.3);
+}
+.card.selectable.selected::before{
+  content:"";
+  position:absolute; left:0; top:0; bottom:0;
+  width:6px; background: linear-gradient(180deg,#ac17ac,#9f047b);
+  border-top-left-radius:.5rem; border-bottom-left-radius:.5rem;
+}
+
+/* Ruban "Sélectionné" & tick */
+.ribbon{
+  position:absolute; top:10px; right:-12px;
+  background:#e405f0; color:#fff; padding:4px 14px;
+  font-size:.75rem; font-weight:600; transform:rotate(10deg);
+  border-radius:.25rem; box-shadow:0 .25rem .75rem rgba(147, 4, 242, 0.35);
+}
+.tick-overlay{
+  position:absolute; right:12px; bottom:12px;
+  width:44px; height:44px; border-radius:50%;
+  background:#710dfd; display:grid; place-items:center;
+  box-shadow:0 .5rem 1.25rem rgba(206, 128, 222, 0.4);
+}
+.tick{ color:#fff; font-size:1.25rem; line-height:1; }
+
+/* Point d’accent dans le titre */
+.accent-dot{
+  width:10px; height:10px; border-radius:50%; background:#ced4da; display:inline-block;
+}
+.accent-dot.active{ background:#810dfd; box-shadow:0 0 0 .2rem rgba(125, 29, 250, 0.2); }
+
+/* Badge patient (gris -> bleu quand sélectionné) */
+.rdv-card .badge.bg-secondary,
+.rdv-card .badge.badge-secondary{
+  background:#e9ecef !important;
+  color:#9336cc !important;
+  border:1px solid #d6d9dd;
+  border-radius:9999px;
+  padding:.2rem .55rem;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+.rdv-card.selected .badge.bg-secondary,
+.rdv-card.selected .badge.badge-secondary{
+  background:#a81cf3 !important;
+  color:#fff !important;
+  border-color:#a608ef;
+  box-shadow:0 4px 10px rgba(167, 22, 234, 0.25);
+}
+
+/* ======= MODE COMPACT ======= */
+:root {
+  --compact-space: 10px;
+  --compact-radius: 10px;
+  --compact-text: .9rem;
+  --compact-text-sm: .82rem;
+}
+
+/* Barre du haut : deux colonnes plus étroites */
+.top-tools{
+  grid-template-columns: 340px 360px; /* calendrier, rappel */
+  gap: var(--compact-space);
+}
+@media (max-width: 992px){
+  .top-tools{ grid-template-columns: 1fr; }
+}
+
+/* ===== Calendrier compact ===== */
+.cal-card{
+  max-width: 340px;
+}
+.cal-card .card-header{
+  padding: 8px 12px;
+}
+.cal-card .card-header h5{
+  font-size: var(--compact-text);
+  margin: 0;
+}
+.cal-card .card-header .form-select{
+  padding: 2px 8px;
+  font-size: var(--compact-text-sm);
+ // height: 30px;
+}
+.cal-card .card-body{
+  padding: 10px 12px;
+  height: 100% !important;
+   // height: 270px;
+
+}
+
+/* semaine + jours plus denses */
+.mc-weekdays{ gap: 4px; margin-bottom: 4px; }
+.mc-wd{ font-size: .75rem; }
+.mc-weeks{ gap: 4px; }
+.mc-week{ gap: 4px; }
+
+.mc-day{
+  border-radius: 8px;
+  font-size: .85rem;
+  box-shadow: inset 0 0 0 1px #e9ecf3;
+  min-height: 36px;      /* évite trop petit, tout en restant compact */
+  aspect-ratio: auto;    /* on n’impose plus le carré parfait */
+  padding: 0;
+}
+.mc-day.today{ font-size: .85rem; }
+.mc-day.selected{ box-shadow: 0 0 0 2px #6f42c1 inset; }
+
+/* boutons du footer */
+.cal-card .card-body .btn{
+  padding: 4px 8px;
+  font-size: .8rem;
+  
+}
+
+/* ===== Rappel compact ===== */
+.rappel-card{
+  max-width: 300px;
+}
+.rappel-card .card-header{
+  padding: 8px 12px;
+}
+.rappel-card .card-header h5{
+  font-size: var(--compact-text);
+  margin: 0;
+}
+.rappel-card .badge{ font-size: .75rem; }
+.rappel-card .card-body{
+  padding: 10px 12px;
+}
+.rappel-card .form-label{
+  font-size: .8rem;
+  margin-bottom: 4px;
+}
+.rappel-card .form-control,
+.rappel-card .form-select{
+  padding: 6px 10px;
+  font-size: var(--compact-text-sm);
+  height: 34px;
+}
+.rappel-card .input-group .btn{
+  padding: 0 10px;
+  font-size: .8rem;
+}
+.rappel-card .btn{
+  padding: 6px 10px;
+  font-size: .85rem;
+}
+
+/* ===== Filtres compacts ===== */
+.filters{
+  gap: 8px;
+  width: 980px;
+  margin-left: 70px;
+  margin-bottom: 22px !important;
+}
+.filters .form-control{
+  padding: 8px 10px;
+  font-size: .9rem;
+  height: 36px;
+}
+
+/* ===== Cartes RDV : marges/polices compactes ===== */
+.rdv-card{
+  width: 100%; /* Ajuste selon besoin */
+ // max-width: 350px;
+  margin: 0 auto;   /* Centre la carte dans sa colonne */
+  padding: 12px !important;
+}
+.rdv-card .card-title{
+  font-size: .98rem;
+  margin-bottom: .35rem;
+}
+.rdv-card p{
+  margin-bottom: .35rem;
+  font-size: .9rem;
+}
+.rdv-card .btn{
+  padding: 4px 8px;
+  font-size: .8rem;
+}
+
+/* Ruban & tick un peu plus petits */
+.ribbon{ top: 8px; right: -10px; padding: 3px 10px; font-size: .7rem; }
+.tick-overlay{ width: 36px; height: 36px; right: 10px; bottom: 10px; }
+.tick{ font-size: 1rem; }
+
+/* Badge patient : compact */
+.rdv-card .badge.rounded-pill{
+  padding: .15rem .5rem;
+  font-size: .75rem;
+}
+
+/* Option : réduire la hauteur des inputs date/heure dans l’édition inline */
+form[ngform] .form-control[type="date"],
+form[ngform] .form-control[type="time"]{
+  height: 34px;
+  font-size: .9rem;
+  padding: 4px 8px;
+}
+
+/* Colonne cartes : plus de cartes visibles à l’écran */
+@media (min-width: 1200px){
+  .row > .col-md-4{ max-width: 25%; flex: 0 0 25%;  }
+
+}
+
+/* ===== Séparer calendrier (gauche) et rappel (droite) ===== */
+
+/* 1) Donne un vrai "gap" entre les deux colonnes du haut */
+:host ::ng-deep .d-flex.justify-content-start.align-items-start.mb-4{
+  display: flex;
+  align-items: flex-start;
+  column-gap: 32px;   /* espace horizontal entre calendrier et rappel */
+  row-gap: 16px;      /* espace vertical si ça passe en 2 lignes */
+  flex-wrap: wrap;    /* empêche les chevauchements en petit écran */
+}
+
+/* 2) Neutralise les vieilles règles qui collent/décalent trop */
+.mini-calendar-wrapper{
+  float: none !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* 3) Espace côté formulaire (au cas où le gap est écrasé ailleurs) */
+#rappelCard{
+  margin-left: 7px;       /* petit coussin à droite du calendrier */
+  max-width: 200px;        /* limite sa largeur pour rester compact */
+}
+@media (max-width: 992px){
+  #rappelCard{
+    margin-left: 0;        /* empile proprement sur mobile/tablette */
+    margin-top: 12px;
+  }
+}
+
+/* 4) Optionnel : réduis un peu le padding interne pour paraître moins massif */
+#rappelCard.card{
+  padding: 10px !important;
+}
+.mini-card {
+  width: 330px !important; /* 🔹 Réduit la largeur */
+  height: 70px !important; /* 🔹 Augmente la hauteur */
+  display: flex;
+  align-items: center;
+  background: #fff;
+  gap: 15px !important;
+  border-radius: 12px !important;
+  padding: 16px 20px !important;
+  margin-right: 30px !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mini-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+.col-md-5.custom-size {
+  flex: 0 0 auto;
+  width: 30% !important; /* 🔹 Mets ici la largeur que tu veux */
+  max-width: 40%;
+}
+
+.mini-card .icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+}
+
+.mini-card .icon i {
+  font-size: 24px;
+  color: white;
+}
+
+.icon.blue {
+  background-color: #4a90e2;
+}
+
+.icon.pink {
+  background-color: #e91e63;
+}
+
+.icon.green {
+  background-color: #4caf50;
+}
+
+.mini-card .content {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-card .title {
+  font-size: 14px;
+  color: #666;
+}
+
+.mini-card h4 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+}
+.icon.alert {
+  background-color: #e9282b; /* rouge/orange d’alerte */
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+}
+.mini-card {
+  margin-bottom: 30px;
+}
+
+
+.add-rdv-card {
+  max-width: 960px;   /* largeur confortable */
+  margin-inline: auto;
+}
+.rdv-card form,
+.rdv-card div {
+  max-height: 200px;
+  overflow-y: auto;
+}
+.rdv-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) ; /* 4 cartes par ligne */
+  gap: 1rem; /* espace entre cartes */
+}
+
+.rdv-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.rdv-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px; /* espace entre cartes */
+  margin-top: 10px;
+}
+.rdv-list .rdv-card {
+  flex: 1 1 calc(25% - 1rem) !important; /* 4 colonnes avec gap */
+  min-width: 220px ; /* tu peux réduire un peu le minimum si nécessaire */
+}
+@media (max-width: 992px) {
+ // .rdv-list .rdv-card {
+    // flex: 0 0 100% !important; 
+ // }
+}
+.btn-rdv {
+    display: inline-block;
+    
+    width: 180px;                /* largeur fixe pour contrôler le wrapping */
+    padding: 10px;               /* espace intérieur confortable */
+    font-size: 11px;             /* texte lisible */
+    font-weight : bold ;
+    line-height: 1.2;            /* permet 2 lignes sans être trop serré */
+    text-align: center;          /* centrer le texte */
+    border-radius: 12px;         /* coins bien arrondis */
+    background-color: #924af7;   /* fond clair */
+    border: 0.5px solid #6f6f6f;   /* bordure plus foncée */
+    color: white;              /* texte foncé */
+    white-space: normal;          /* permet le texte sur 2 lignes */
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* légère ombre */
+    transition: all 0.2s ease;
+    word-wrap: break-word;        /* couper le texte si nécessaire */
+    /* Ajout d'espacement */
+    margin-left: 1px;  /* espace à gauche */
+    margin-right: 15px; /* espace à droite */
+    margin-bottom: 18px;
+}
+
+.btn-rdv:hover {
+    background-color: #6c37b7;   /* léger effet au survol */
+    border-color: #575656;       /* bordure plus foncée au hover */
+}
+
+.add-rdv-card {
+    background-color: #ffffff;   /* fond clair */
+    border: 1px solid #ccc;      /* bordure subtile */
+    border-radius: 12px;         /* coins arrondis */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* légère ombre */
+    padding: 15px;               /* espace intérieur */
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    /* Alignement et largeur */
+    width: 97.5%;                 /* prend toute la largeur du container parent */
+    max-width: 99%;             /* empêche de dépasser */
+    margin-left: auto;           /* aligne à droite si le container est plus large */
+    margin-right: 17px;
+    box-sizing: border-box;      /* inclut padding dans la largeur */
+}
+
+/* Pour les inputs et selects à l'intérieur */
+.add-rdv-card .form-control,
+.add-rdv-card .form-select {
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    padding: 6px 10px;
+}
+
+.week-btn-wrapper {
+    display: flex;                /* pour aligner les boutons */
+    justify-content: center;      /* centrer horizontalement */
+    align-items: stretch;         /* force la même hauteur si plusieurs boutons */
+    margin: 20px 0;
+    gap: 15px;                    /* espace entre boutons si plusieurs */
+}
+
+.btn-rdv-reset {
+    display: flex;                /* flex pour centrer le texte verticalement et horizontalement */
+    justify-content: center;
+    align-items: center;
+    width: 180px;                 /* largeur fixe */
+    height: 38px;  
+    margin-bottom: 18px;               
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    border-radius: 12px;
+    background-color: #fffeff;
+    border: 2px solid #999999;
+    color: #924af7 ;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    white-space: normal;
+    word-wrap: break-word;
+    transition: all 0.2s ease;
+}
+
+.btn-rdv-reset:hover {
+    background-color: #acadac;
+    border-color: #666666;
+}
+
+/* === Uniformiser la taille des mini-cartes === */
+.mini-card.shadow-sm {
+  width: 250px;         /* même largeur pour toutes */
+  height: 130px;        /* même hauteur pour toutes */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Optionnel : harmoniser le contenu interne */
+.mini-card.shadow-sm .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* -------------------- Backdrop -------------------- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5); /* arrière-plan sombre */
+  display: flex;
+  justify-content: center; /* centre horizontal */
+  align-items: center;     /* centre vertical */
+  z-index: 1000;
+}
+
+/* -------------------- Conteneur du modal -------------------- */
+.modal-container {
+  background-color: #fff;
+  border-radius: 12px;
+  width: 450px;
+  max-width: 90%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: popupFade 0.3s ease-out;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Animation d’apparition */
+@keyframes popupFade {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* -------------------- Header -------------------- */
+.modal-header {
+  background: linear-gradient(90deg, #4545cd, #626bf5); /* dégradé vert */
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.modal-header i {
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+/* Bouton fermer dans le header */
+.close-btn {
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.close-btn:hover {
+  color: #ff44c4;
+}
+
+/* -------------------- Body -------------------- */
+.modal-body {
+  padding: 20px;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* -------------------- Footer -------------------- */
+.modal-footer {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #f7f7f7;
+}
+
+.modal-footer .btn {
+  background-color: #46229f;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+.modal-footer .btn:hover {
+  background-color: #020476;
+}
+/* Style bouton Historique Rappel */
+.btn-info {
+  background: linear-gradient(90deg, #e2dee7, #e2dee7); /* dégradé bleu */
+  color: rgb(78, 76, 76);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* espace entre icône et texte */
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Effet au survol */
+.btn-historique:hover {
+  height: 20px !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Icône légèrement plus grande */
+.btn-historique i {
+  font-size: 16px;
+}
+
+.popup-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 30px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.popup-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.popup-success { border-top: 5px solid #8e28a7; }
+.popup-warning { border-top: 5px solid #dc3545 }
+.popup-danger  { border-top: 5px solid #8e28a7; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Conteneur du formulaire d’édition */
+/* Conteneur parent du formulaire */
+form[ngForm] {
+  position: relative; /* nécessaire pour l'absolute */
+  z-index: 10;        /* assure que le formulaire est au-dessus des cartes */
+}
+
+/* Liste déroulante des patients */
+.patient-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.patient-list li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.patient-list li:hover {
+  background-color: #f2f2f2;
+}
+
+ .cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px; /* <- très petit espace */
+  }
+
+  .col-card {
+    flex: 1 1 calc(25% - 1rem) !important; /* 4 cartes par ligne */
+    box-sizing: border-box;
+  }
+
+  .mini-card {
+    width: 100%;
+    padding: 6px; /* padding minimal */
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    background-color: white;
+  }
+
+  .mini-card .icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 767px) {
+    .col-card { flex: 0 0 100%; }
+  }
+  @media (min-width: 768px) and (max-width: 991px) {
+    .col-card { flex: 1 1 calc(25% - 1rem) !important; }
+  }
+
+.btn-group-week {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.d-flex.justify-content-between.mt-2 {
+  display: flex;        /* Flexbox */
+  gap: 5px;            /* espace entre les boutons */
+  flex-wrap: wrap;      /* permet le retour à la ligne si écran petit */
+}
+
+.btn-email {
+  margin-left: auto;    /* pousse le bouton vers la droite */
+  margin-right: auto;   /* centre horizontalement */
+  display: block;       /* nécessaire pour que le margin auto fonctionne */
+  background-color: #8049e4  !important; /* couleur personnalisée */
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-email:hover {
+  background-color: #8049e4 !important; /* couleur au survol */
+  transform: translateY(-1px);
+}
+
+.rappel-card .card-body {
+ // width: 100% !important;
+//  max-width: 100% !important;
+  position: relative !important;
+  padding: 1rem 1.5rem;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+/* Carte principale */
+.rappel-card {
+  width: 300px !important;
+  position: relative !important;
+  max-width: 100% !important;
+  // margin: 10px auto !important;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+.rappel-card .card-body {
+  width: 270px !important;
+  padding: 1.5rem !important;
+  background: #fff;
+}
+/* Formulaire horizontal */
+.rappel-card form {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 1rem !important;
+  width: 600px !important;
+}
+
+/* Groupe de champs compact */
+.rappel-card .form-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  white-space: nowrap !important;
+  height: 30px;
+  
+}
+
+/* Labels et champs */
+.rappel-card label {
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  margin-bottom: 0 !important;
+  min-width: 90px !important; /* largeur fixe du label */
+  text-align: right !important;
+}
+.rappel-card .form-control,
+.rappel-card .form-select {
+  flex: 1 !important;
+  height: 30px !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  font-size: 0.9rem !important;
+  
+}
+
+/* ➕ Groupe input + bouton */
+.rappel-card .input-group {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1;
+
+}
+
+.rappel-card .input-group .btn {
+  margin-left: 5px !important;
+  height: 30px !important;
+  white-space: nowrap !important;
+  
+}
+
+/* 🔘 Boutons finaux */
+.rappel-card .d-flex.gap-2 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin-left: auto !important; /* pousse les boutons à droite */
+  margin-bottom: px ;
+}
+
+/* 📱 Responsive : retour vertical sur petit écran */
+@media (max-width: 992px) {
+  .rappel-card form {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .rappel-card .form-group {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .rappel-card label {
+    text-align: left !important;
+    min-width: auto !important;
+  }
+}
+.top-tools {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+
+
+.rappel-card {
+  flex: 1; /* prendra le reste */
+  max-width: 60%;
+  height: 240px;
+}
+
+.rappel-card .card-body {
+  width: 600%;
+}
+
+:host ::ng-deep .rdv-list .rdv-card {
+    flex: 1 1 calc(25% - 1rem) !important; /* 4 cartes par ligne */
+   // min-width: 200px !important;
+}
+ 
+.rappel-card .card-body form .d-flex.gap-2.mt-3 button {
+    /* Empêche le bouton de s'étirer (flex-grow: 0) et lui donne sa taille par défaut (auto) */
+    flex: 0 0 auto !important; 
+    width: auto !important; 
+    margin-top: -32px !important; /* Réduire la marge supérieure */
+    margin-bottom: 0 !important ;
+}
+
+/* Arrière-plan sombre qui couvre tout l'écran */
+.popup-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Ombre semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050; /* Doit être au-dessus de tout (y compris des modales Bootstrap) */
+}
+
+/* Conteneur de la boîte de message */
+.popup-card {
+    background-color: white;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    text-align: center;
+    transform: scale(1);
+    transition: transform 0.2s ease-out;
+}
+
+/* Styles spécifiques au type de message */
+.popup-success {
+    border: 2px solid #28a745; /* Vert */
+    color: #28a745;
+}
+
+.popup-warning {
+    border: 2px solid #ff3907; /* Jaune/Orange */
+    color: #333;
+}
+
+.popup-danger {
+    border: 2px solid #dc3545; /* Rouge */
+    color: #dc3545;
+}
+
+/* Mise en page des boutons */
+.popup-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ------------------------------------------ */
+/* Styles spécifiques pour le Bouton de Confirmation Manuelle (Version Compacte) */
+/* ------------------------------------------ */
+.btn-confirmer-manuel {
+    /* Nouvelle taille : */
+    max-width: 280px; /* Limite la largeur maximale */
+    width: auto; /* Permet à la largeur de s'adapter au contenu si le max-width est suffisant */
+    padding: 0.6rem 1.25rem; /* Ajuste le padding vertical et horizontal */
+    
+    /* Conserver l'aspect rectangulaire/arrondi : */
+    border-radius: 0.75rem !important; 
+    height: 3rem; /* Légèrement plus petit en hauteur */
+    
+    /* Centrage du contenu et espacement */
+    display: inline-flex; /* Pour qu'il ne prenne pas toute la largeur */
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem; /* Réduction de la taille de la police */
+    font-weight: 600;
+
+    /* Surcharge Bootstrap: */
+    margin: auto; /* Centre le bouton dans le card-body text-center */
+
+    /* Icône de coche */
+    i.fas.fa-check {
+        margin-right: 0.5rem; /* Ajuste l'espacement avec le texte */
+    }
+}
+
+/* Surcharge de l'état désactivé (inchangé) */
+.btn-confirmer-manuel:disabled {
+    background-color: #9ad6b2 !important; 
+    border-color: #a3e2bc !important;
+    color: #495057 !important;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Style pour le bouton de filtre indépendant (hors carte) */
+.btn-rappel-filter {
+    /* Style par défaut (non actif) */
+    background-color: #fce4ec; /* Couleur de fond très clair, rappelant le rose */
+    color: #9c27b0; /* Texte en rose */
+    border: 1px solid #ce93d8;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-rappel-filter:hover:not(.active) {
+    background-color: #f8bbd0; /* Un peu plus foncé au survol */
+    color: #880e4f;
+    border-color: #f06292;
+}
+
+/* Style lorsque le filtre est ACTIF */
+.btn-rappel-filter.active {
+    background-color: #9c27b0; /* Fond principal rose (pink) */
+    color: white;
+    border-color: #9c27b0;
+    box-shadow: 0 4px 8px rgba(156, 39, 176, 0.2); /* Petite ombre pour accentuer l'état */
+}
+
+.btn-rappel-filter.active:hover {
+    background-color: #7b1fa2; /* Couleur plus foncée au survol pour l'état actif */
+}
+
+
+.btn-rdv {
+ display: inline-block;
+
+ width: 220px; /* On peut garder la largeur fixe */
+ padding: 10px;  
+ font-size: 11px; 
+font-weight : bold ;
+ line-height: 1.2; 
+text-align: center; 
+ border-radius: 12px; 
+ background-color: #924af7; 
+ border: 0.5px solid #6f6f6f; 
+ color: white; 
+ 
+    /* 💥 Ligne à modifier/ajouter 💥 */
+ white-space: nowrap; /* Empêche le retour à la ligne */
+    /* white-space: normal; <-- C'était l'ancienne valeur qui forçait 2 lignes */
+    
+ cursor: pointer;
+ box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+ transition: all 0.2s ease;
+ word-wrap: normal;  /* Assure que le mot n'est pas coupé */
+ /* Ajout d'espacement */
+ margin-left: 1px; 
+ margin-right: 15px; 
+ margin-bottom: 18px;
+}

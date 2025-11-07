@@ -1,0 +1,458 @@
+<div class="container mt-4">
+  <h2 class="mb-3 text-center"> Rendez-vous non confirmés</h2>
+
+  <div class="cards-row">
+    <div class="col-card">
+      <div class="mini-card">
+        <div class="icon green">
+          <i class="icofont icofont-calendar"></i>
+        </div>
+        <div class="content">
+          <span class="title">Total Rendez-vous Non Confirmés</span>
+          <h4>{{ totalRendezVous }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-card">
+      <div class="mini-card">
+        <div class="icon alert">
+          <i class="icofont icofont-alarm"></i>
+        </div>
+        <div class="content">
+          <span class="title">Rendez-Vous Proches Non Confirmés</span>
+          <h4>{{ upcomingRendezVous }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-card">
+      <div class="mini-card">
+        <div class="icon pink">
+          <i class="icofont icofont-ui-close"></i>
+        </div>
+        <div class="content">
+          <span class="title">Patients Sans Rappel reçu</span>
+          <h4>{{ patientsWithoutRappel }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="zoom-out-container">
+  <!-- ===== OUTILS EN HAUT : Calendrier + Formulaire Rappel ===== -->
+   
+  <div class="top-tools">
+    <div class="Calendrier">
+    <div class="calendar-wrapper">
+    <!-- 🗓️ Calendrier -->
+    <div class="card cal-card shadow-sm">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">📅 Calendrier</h5>
+        <div class="d-flex gap-2">
+          <select class="form-select form-select-sm w-auto" [(ngModel)]="calMonth" (change)="buildCalendar()">
+            <option *ngFor="let m of monthNames; let i=index" [ngValue]="i">{{ m }}</option>
+          </select>
+          <select class="form-select form-select-sm w-auto" [(ngModel)]="calYear" (change)="buildCalendar()">
+            <option *ngFor="let y of yearRange" [value]="y">{{ y }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="mc-weekdays">
+          <div *ngFor="let wd of weekdayNames" class="mc-wd">{{ wd }}</div>
+        </div>
+
+        <div class="mc-weeks">
+          <div class="mc-week" *ngFor="let week of calendarWeeks">
+            <button class="mc-day"
+                    *ngFor="let day of week"
+                    [class.empty]="!day"
+                    [class.today]="day && isToday(day)"
+                    [class.selected]="day && selectedDate === formatDate(day)"
+                    (click)="selectCalendarDate(day)"
+                    [disabled]="!day">
+              {{ day ? day.getDate() : '' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-sm btn-primary flex-fill" (click)="showTodayRendezVous()">Aujourd’hui</button>
+          <button class="btn btn-sm btn-outline-secondary flex-fill" type="button" (click)="resetFilters()">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+</div>
+</div>
+    <!-- 🔔 Formulaire Rappel -->
+    <div class="card rappel-card shadow-sm" id="rappelCard">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">🔔 Rappel</h5>
+        <span *ngIf="selectedCardId !== null" class="badge bg-primary">RDV #{{ selectedCardId }}</span>
+      </div>
+
+      <div class="card-body">
+        <form #rappelForm="ngForm" (ngSubmit)="envoyerRappel()">
+          <div class="form-group">
+         <!--   <div class="col-6">-->
+              <label class="form-label">Rendez-vous</label>
+              <input type="number" class="form-control" name="idRdv" [(ngModel)]="rappel.idRdv" required>
+           
+            
+          </div>
+               <!-- Patient -->
+    <div class="form-group">
+      <label class="form-label">Patient :</label>
+      <!-- Affichage lisible -->
+      <input
+        type="text"
+        class="form-control"
+        [value]="rappel.idPatient ? getPatientName(rappel.idPatient) : ''"
+        readonly
+      />
+      </div>
+          <div class="form-group">
+          
+              <label class="form-label">Tentatives</label>
+              <div class="input-group">
+                <input type="number" class="form-control" name="tentatives" [(ngModel)]="rappel.tentatives" readonly>
+                <button type="button" class="btn btn-outline-primary" (click)="incrementTentative()">+1</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Motif</label>
+              <select class="form-select" name="motifRappel" [(ngModel)]="rappel.motifRappel" required>
+                <option value="mail">Mail</option>
+                <option value="sms">SMS</option>
+                <option value="telephone">Téléphone</option>
+              </select>
+            </div>
+            
+          </div>
+
+          <div class="form-group" *ngIf="rappel.motifRappel === 'telephone'">
+            <label class="form-label">Motif retour</label>
+            <select class="form-select" name="motifRetour" [(ngModel)]="rappel.motifRetour">
+              <option value="occupé">Occupé</option>
+              <option value="appel_manque">Appel manqué</option>
+              <option value="appel_recu">Appel reçu</option>
+            </select>
+          </div>
+          <div class="col-6">
+          <div class="d-flex gap-2 mt-3">
+            <button type="button" class="btn btn-outline-secondary flex-fill " (click)="resetRappelForm()">Réinitialiser</button>
+            <button type="submit" class="btn btn-success flex-fill ">Enregistrer</button>
+          </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="card mb-4 shadow-sm rounded-3 add-rdv-card">
+  <div class="card-header bg-light d-flex align-items-center" (click)="showAddForm = !showAddForm"
+  >
+    <h5 class="mb-0">➕ Ajouter un rendez-vous</h5>
+    <span class="ms-auto">{{ showAddForm ? '▲' : '▼' }}</span>
+  </div>
+
+  <div class="card-body" *ngIf="showAddForm">
+    <form #addForm="ngForm" (ngSubmit)="create()" novalidate >
+      <div class="row g-3">
+        <!-- Patient (liste déroulante) -->
+        <div class="col-md-6">
+          <label class="form-label">Patient *</label>
+          <select
+            class="form-select"
+            name="patient"
+            [(ngModel)]="newRendezVous.selectedPatientId"
+            required
+          >
+            <option [ngValue]="null" disabled selected>-- Sélectionnez un patient --</option>
+            <option *ngFor="let p of patients" [ngValue]="p.idDimPatient">
+              {{ p.nom }} {{ p.prenom }}
+            </option>
+          </select>
+        <div class="form-text">Choisir le patient pour ce rendez-vous.</div> 
+        </div>
+
+        <!-- Date prévisionnelle -->
+        <div class="col-md-3">
+          <label class="form-label">Date prévisionnelle *</label>
+          <input
+            type="date"
+            class="form-control"
+            name="datePrevisionnelle"
+            [(ngModel)]="newRendezVous.datePrevisionnelle"
+            required
+          />
+        </div>
+
+        <!-- Heure prévisionnelle -->
+        <div class="col-md-3">
+          <label class="form-label">Heure prévisionnelle *</label>
+          <input
+            type="time"
+            class="form-control"
+            name="heurePrevisionnelle"
+            [(ngModel)]="newRendezVous.heurePrevisionnelle"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <!-- Commentaires -->
+        <div class="col-12">
+          <label class="form-label">Commentaires</label>
+          <input
+            type="text"
+            class="form-control"
+            name="commentaires"
+            [(ngModel)]="newRendezVous.commentaires"
+            placeholder="Notes libres (optionnel)"
+          />
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="resetAddForm(addForm)">
+          Réinitialiser
+        </button>
+        <button type="submit" class="btn btn-success" [disabled]="addForm.invalid">
+          Ajouter
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Filtres ===== -->
+  <div class="filters mb-3">
+    <input type="text" class="form-control" placeholder="🔎 Rechercher (tous champs)…"
+           [(ngModel)]="searchRdv" (input)="applyFilters()" [ngModelOptions]="{standalone: true}">
+    <input type="text" inputmode="numeric" pattern="[0-9, ]*" class="form-control"
+           placeholder="👤 ID(s) patient (ex: 12 ou 12, 34)"
+           [(ngModel)]="patientIdQuery" (input)="applyFilters()" [ngModelOptions]="{standalone: true}">
+    <input type="text" inputmode="numeric" pattern="[0-9, ]*" class="form-control"
+           placeholder="📅 ID(s) RDV (ex: 10 ou 10, 101)"
+           [(ngModel)]="rdvIdQuery" (input)="applyFilters()" [ngModelOptions]="{standalone: true}">
+  </div>
+
+  <!-- Bouton rdv de la semaine -->
+ <div class="btn-group-week">
+<button (click)="showWeekNonConfirmed()" class="btn-rdv" >
+  Rendez-vous cette semaine
+</button>
+  <button (click)="resetWeekRendezVous()" class="btn-rdv-reset">
+    Réinitialiser
+  </button>
+  <button 
+        class="btn-rdv"
+        [class.active]="isNoRappelFilterActive"
+        [class.btn-info]="isNoRappelFilterActive"
+        (click)="filterByNoRappelPatients()"
+        title="Bascule pour afficher uniquement les RDV des patients sans historique de rappel reçu"
+    >
+        <i class="icofont icofont-ui-close me-2"></i>
+        <span *ngIf="isNoRappelFilterActive">Désactiver le filtre (Sans Rappel)</span>
+        <span *ngIf="!isNoRappelFilterActive"> Afficher {{ patientsWithoutRappel }} Patients Sans Rappel</span>
+    </button>
+</div>
+
+<div class="card-body text-center">
+    <button
+        type="button"
+        class="btn btn-success py-2 btn-confirmer-manuel"  [disabled]="selectedCardId === null"
+        (click)="confirmerRendezVousSelectionne()"
+    >
+         Confirmer le RDV #{{ selectedCardId || '...' }}
+    </button>
+
+    <p *ngIf="selectedCardId === null" class="text-muted mt-2 mb-0">
+        * Sélectionnez un rendez-vous (en cliquant sur sa carte) pour le confirmer manuellement.
+    </p>
+</div>
+
+
+  <!-- ===== Liste des RDV ===== -->
+<div class="container">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+    <div class="col-md-3" *ngFor="let rdv of filteredRendezVous">
+      <div
+        class="card shadow-sm p-3  d-flex flex-column selectable rdv-card"
+        (click)="onCardClick(rdv)"
+        [class.selected]="isSelected(rdv)"
+        role="button"
+        [attr.aria-pressed]="isSelected(rdv)"
+        [attr.aria-selected]="isSelected(rdv)"
+        tabindex="0"
+        (keyup.enter)="onCardClick(rdv)"
+        (keyup.space)="onCardClick(rdv)"
+      >
+        <!-- Sélection -->
+        <div class="ribbon" *ngIf="isSelected(rdv)">Sélectionné</div>
+        <div class="tick-overlay" *ngIf="isSelected(rdv)">
+          <span class="tick">&#10003;</span>
+        </div>
+
+        <!-- Titre -->
+        <h5 class="card-title d-flex align-items-center gap-2">
+          <span class="accent-dot" [class.active]="isSelected(rdv)"></span>
+          Rendez-vous #{{ rdv.idFactPriseRendezVous || rdv.id }}
+          <span class="badge rounded-pill ms-auto"
+                [class.bg-primary]="isSelected(rdv)"
+                [class.bg-secondary]="!isSelected(rdv)">
+            Patient #{{ rdv.idDimPatient }}
+          </span>
+        </h5>
+
+        <!-- Contenu -->
+        <div class="flex-grow-1">
+          <!-- Formulaire édition -->
+          <form *ngIf="editingRendezVousId === rdv.idFactPriseRendezVous"
+                (ngSubmit)="update()" #editForm="ngForm" (click)="$event.stopPropagation()">
+
+            <label>Patient :</label>
+           <input type="text" class="form-control"
+           [(ngModel)]="editingRendezVous!.nomPatient"
+           name="editPatient{{rdv.idFactPriseRendezVous}}"
+           required
+           autocomplete="off">
+
+          <ul class="patient list" 
+            *ngIf="editingRendezVous">
+            <li class="list-group-item list-group-item-action"
+              *ngFor="let p of getFilteredPatients()"
+              (click)="selectEditingPatient(p)">
+               {{ p.nom }} {{ p.prenom }}
+            </li>
+         </ul>
+
+                
+            <div class="mb-2">
+              <label>Date :</label>
+              <input type="date" class="form-control"
+                     [(ngModel)]="editingRendezVous!.datePrevisionnelle"
+                     name="editDate{{rdv.idFactPriseRendezVous}}" required>
+            </div>
+            <div class="mb-2">
+              <label>Heure :</label>
+              <input type="time" class="form-control"
+                     [(ngModel)]="editingRendezVous!.heurePrevisionnelle"
+                     name="editHeure{{rdv.idFactPriseRendezVous}}" required>
+            </div>
+            <div class="mb-2">
+              <label>Commentaires :</label>
+              <input type="text" class="form-control"
+                     [(ngModel)]="editingRendezVous!.commentaires"
+                     name="editCommentaires{{rdv.idFactPriseRendezVous}}">
+            </div>
+            <div class="d-flex justify-content-between mt-2">
+              <button type="submit" class="btn btn-success btn-sm"
+                      [disabled]="!editForm.form.valid">Enregistrer</button>
+              <button type="button" class="btn btn-secondary btn-sm"
+                      (click)="cancelEdit()">Annuler</button>
+            </div>
+          </form>
+
+          <!-- Mode affichage -->
+           
+          <div *ngIf="editingRendezVousId !== rdv.idFactPriseRendezVous">
+            <p><b>Patient :</b> {{ rdv.nomPatient }}</p>
+            <p><b>Date :</b> {{ rdv.datePrevisionnelle }}</p>
+            <p><b>Heure :</b> {{ rdv.heurePrevisionnelle }}</p>
+            <p><b>Commentaires :</b> {{ rdv.commentaires || '-' }}</p>
+
+            <div class="d-flex justify-content-between mt-2">
+              <button class="btn btn-warning btn-sm"
+                      (click)="edit(rdv); $event.stopPropagation()">Modifier</button>
+              <button class="btn btn-danger btn-sm"
+                      (click)="confirmDelete(getRdvId(rdv), $event)">Supprimer</button>
+              <button class="btn btn-sm btn-primary btn-email"
+        (click)="sendConfirmationEmail(rdv); $event.stopPropagation()">
+         Envoyer email de confirmation
+        </button>
+            </div>
+            <!--  bouton Historique --> 
+            <div class="mt-2 text-center">
+            <button class="btn btn-info btn-sm"
+            (click)="openHistoriquePopup(rdv.idDimPatient); $event.stopPropagation()">
+             📞 Historique dernier rappel
+            </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+<!-- Modal Historique -->
+<div *ngIf="showRappelModal" class="modal-backdrop" (click)="closeRappelModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2><i class="icofont-clock-time"></i> Historique du patient #{{ selectedRappel?.idPatient }}</h2>
+      <span class="close-btn" (click)="closeRappelModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <ng-container *ngIf="hasRappel; else noRappel">
+        <p><strong>Motif :</strong> {{ selectedRappel?.motifRappel || 'Non spécifié' }}</p>
+        <p><strong>Motif retour :</strong> {{ selectedRappel?.motifRetour || '-' }}</p>
+      </ng-container>
+    <!--  Si le patient n'a pas d'historique -->
+      <ng-template #noRappel>
+        <p class="text-muted text-center mt-3">
+          🚫 Aucun historique de rappel trouvé pour ce patient.
+        </p>
+      </ng-template>
+    
+    <div class="modal-footer">
+      <button class="btn" (click)="closeRappelModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+<!-- ==================== POPUP ==================== -->
+<div class="popup-backdrop" *ngIf="popupVisible">
+  <div class="popup-card" [ngClass]="{
+    'popup-success': popupType === 'success',
+    'popup-warning': popupType === 'warning',
+    'popup-danger': popupType === 'danger'
+  }">
+    <p>{{ popupMessage }}</p>
+
+    <div class="popup-buttons" *ngIf="popupType === 'warning'">
+      <button class="btn btn-secondary" (click)="closePopup(false)">Annuler</button>
+      <button class="btn btn-danger" (click)="closePopup(true)">Confirmer</button>
+    </div>
+
+    <div class="popup-buttons" *ngIf="popupType !== 'warning'">
+      <button class="btn btn-primary" (click)="closePopup()">OK</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="popup-backdrop" *ngIf="popupVisible">
+ <div class="popup-card" [ngClass]="{
+ 'popup-success': popupType === 'success',
+ 'popup-warning': popupType === 'warning',
+ 'popup-danger': popupType === 'danger'
+ }">
+ <p>{{ popupMessage }}</p>
+
+ <div class="popup-buttons" *ngIf="popupType === 'warning'">
+<button class="btn btn-secondary" (click)="closePopup(false)">Annuler</button> <button class="btn btn-danger" (click)="closePopup(true)">Confirmer</button>
+ </div>
+
+ <div class="popup-buttons" *ngIf="popupType !== 'warning'">
+ <button class="btn btn-primary" (click)="closePopup()">OK</button>
+ </div>
+ </div>
+</div>
+</div>
+
